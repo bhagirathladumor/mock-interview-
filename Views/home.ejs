@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User List</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 100%);
+        margin: 0;
+        padding: 0;
+      }
+      h1 {
+        text-align: center;
+        color: #fff;
+        margin: 10px 0;
+      }
+      table {
+        border-collapse: collapse;
+        width: 90%;
+        margin: auto;
+        background: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      }
+      th,
+      td {
+        padding: 8px;
+        text-align: center;
+      }
+      th {
+        background: #ff6b6b;
+        color: white;
+      }
+      tr:nth-child(even) {
+        background: #ffe66d;
+      }
+      tr:hover {
+        background: #a8e6cf;
+      }
+      a {
+        text-decoration: none;
+        color: white;
+      }
+      button {
+        padding: 8px 10px;
+        border: none;
+        border-radius: 5px;
+        background: #4ecdc4;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      button:hover {
+        background: #ff6b6b;
+      }
+      .add-user {
+        display: block;
+        width: 100px;
+        margin: 20px auto;
+        text-align: center;
+        background: #95e1d3;
+      }
+      .add-user:hover {
+        background: #ff6b6b;
+      }
+      .search-container {
+        margin: 20px;
+        text-align: right;
+      }
+      .search-container input {
+        padding: 10px;
+        width: 250px;
+        border: 2px solid #fff;
+        border-radius: 5px;
+      }
+      .search-container button {
+        padding: 10px 20px;
+        background: #95e1d3;
+        color: white;
+        margin-left: 10px;
+      }
+      .search-container button:hover {
+        background: #ff6b6b;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>User List</h1>
+    <div class="search-container">
+      <form action="/" method="GET">
+        <input type="text" name="search" placeholder="Search by name, email or phone" value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>" />
+        <button type="submit">Search</button>
+      </form>
+    </div>
+    <table>
+      <tr>
+        <th>ID</th>
+        <th>Image</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Edit</th>
+        <th>Delete</th>
+      </tr>
+      <% allUsers.map((user , index) => { %>
+      <tr>
+        <td><%= user.Id %></td>
+           <td>
+          <% if(user.Image) { %>
+            <img src="/<%= user.Image %>" width="50" height="50" data-id="<%= user.Id %>" />
+          <% } %>
+        </td>
+        <td><%= user.Name %></td>
+        <td><%= user.Email %></td>
+        <td><%= user.Phone %></td>
+        <td>
+          <button><a href="/editUser?id=<%= user.Id %>">Edit</a></button>
+        </td>
+        <td>
+          <button><a href="/deleteUser?id=<%= user.Id %>">Delete</a></button>
+        </td>
+      </tr>
+      <% }) %>
+    </table>
+    <button class="add-user"><a href="/form">Add User</a></button>
+  </body>
+</html>
